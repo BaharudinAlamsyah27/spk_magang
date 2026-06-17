@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - SPK Magang Diskominfo</title>
+    <title>Login - SPK Magang Dinkominfotik</title>
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/bootstrap-extended.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
@@ -20,7 +20,7 @@
                                 <div class="p-4 rounded">
                                     <div class="text-center mb-4">
                                         <img src="{{ asset('assets/images/logo-brebes.png') }}" width="80" alt="Logo" class="mb-3">
-                                        <h3 class="">Diskominfo Brebes</h3>
+                                        <h3 class="">Dinkominfotik Brebes</h3>
                                         <p>Sistem Pendukung Keputusan (SPK) Magang</p>
                                     </div>
 

@@ -76,7 +76,7 @@
         <div class="d-flex align-items-center">
             <img src="{{ asset('assets/images/logo-icon.png') }}" width="60" alt="" class="rounded-circle p-1 border">
             <div class="ms-3">
-                <h5 class="mb-0">Selamat Datang, Admin Diskominfo Brebes!</h5>
+                <h5 class="mb-0">Selamat Datang, Admin Dinkominfotik Brebes!</h5>
                 <p class="mb-0">Sistem Pendukung Keputusan Penilaian Kinerja Peserta Magang.</p>
             </div>
         </div>

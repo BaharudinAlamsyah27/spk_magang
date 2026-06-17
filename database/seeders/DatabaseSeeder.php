@@ -10,15 +10,24 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        // 1. Buat Akun Admin
-        // Username: admin@brebes.go.id
-        // Password: password123
+        // 1. Buat Akun Admin dan Mentor Lapangan
         DB::table('users')->insert([
-            'name' => 'Admin Diskominfo',
-            'email' => 'admin@brebes.go.id',
-            'password' => Hash::make('password123'),
-            'created_at' => now(),
-            'updated_at' => now(),
+            [
+                'name' => 'Admin Dinkominfotik',
+                'email' => 'admin@brebes.go.id',
+                'password' => Hash::make('password123'),
+                'role' => 'admin', // <-- Atribut role Admin
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Mentor Lapangan',
+                'email' => 'mentor@brebes.go.id',
+                'password' => Hash::make('password123'),
+                'role' => 'mentor', // <-- Atribut role Mentor
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
         ]);
 
         // 2. Buat Data Kriteria Awal (Untuk ROC)
@@ -53,28 +62,28 @@ class DatabaseSeeder extends Seeder
 
         // 3. Buat Data Peserta Dummy (Contoh)
         DB::table('interns')->insert([
-            'nama_lengkap' => 'Baharudin Alamsyah',
-            'nis_nim' => '22670044',
-            'asal_instansi' => 'UPGRIS',
-            'jurusan' => 'Informatika',
-            'no_hp' => '081234567890',
-            'tanggal_masuk' => '2025-01-01',
-            'tanggal_selesai' => '2025-04-01',
-            'status' => 'Aktif',
-            'created_at' => now(),
-        ]);
-        
-        // Tambah peserta dummy kedua (Anak SMK)
-        DB::table('interns')->insert([
-            'nama_lengkap' => 'Siswa SMK Teladan',
-            'nis_nim' => '123456',
-            'asal_instansi' => 'SMK 1 Brebes',
-            'jurusan' => 'TKJ',
-            'no_hp' => '08987654321',
-            'tanggal_masuk' => '2025-02-01',
-            'tanggal_selesai' => '2025-05-01',
-            'status' => 'Aktif',
-            'created_at' => now(),
+            [
+                'nama_lengkap' => 'Baharudin Alamsyah',
+                'nis_nim' => '22670044',
+                'asal_instansi' => 'UPGRIS',
+                'jurusan' => 'Informatika',
+                'no_hp' => '081234567890',
+                'tanggal_masuk' => '2025-01-01',
+                'tanggal_selesai' => '2025-04-01',
+                'status' => 'Aktif',
+                'created_at' => now(),
+            ],
+            [
+                'nama_lengkap' => 'Siswa SMK Teladan',
+                'nis_nim' => '123456',
+                'asal_instansi' => 'SMK 1 Brebes',
+                'jurusan' => 'TKJ',
+                'no_hp' => '08987654321',
+                'tanggal_masuk' => '2025-02-01',
+                'tanggal_selesai' => '2025-05-01',
+                'status' => 'Aktif',
+                'created_at' => now(),
+            ]
         ]);
     }
 }

@@ -7,7 +7,7 @@
     
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>SPK Magang - Diskominfo Brebes</title>
+    <title>SPK Magang - Dinkominfotik Brebes</title>
 
     <link href="{{ asset('assets/plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
     <link href="{{ asset('assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}" rel="stylesheet" />
@@ -38,7 +38,7 @@
         </div>
         
         <footer class="page-footer">
-            <p class="mb-0">Copyright © {{ date('Y') }} Diskominfo Brebes. All right reserved.</p>
+            <p class="mb-0">Copyright © {{ date('Y') }} Dinkominfotik Brebes. All right reserved.</p>
         </footer>
     </div>
 

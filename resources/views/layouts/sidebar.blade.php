@@ -27,8 +27,14 @@
         </div>
         
         <div class="mt-3">
-            <h6 class="mb-1 text-white font-weight-bold" style="font-size: 15px; letter-spacing: 0.5px;">{{ Auth::user()->name ?? 'Admin Diskominfo' }}</h6>
-            <p class="mb-0 text-white-50" style="font-size: 12px;">Administrator Sistem</p>
+            <h6 class="mb-1 text-white font-weight-bold" style="font-size: 15px; letter-spacing: 0.5px;">{{ Auth::user()->name ?? 'User Dinkominfotik' }}</h6>
+            <p class="mb-0 text-white-50" style="font-size: 12px;">
+                @if(Auth::user()->role == 'admin')
+                    Administrator Sistem
+                @else
+                    Pembimbing Lapangan / Mentor
+                @endif
+            </p>
         </div>
         
         <div class="d-flex justify-content-center gap-2 mt-4">
@@ -54,30 +60,35 @@
             </a>
         </li>
 
-        <li class="menu-label">Data Master</li>
-        
-        <li>
-            <a href="{{ route('interns.index') }}">
-                <div class="parent-icon"><i class='bx bx-user'></i></div>
-                <div class="menu-title">Data Peserta</div>
-            </a>
-        </li>
+        @if(Auth::user()->role == 'admin')
+            <li class="menu-label">Data Master</li>
+            <li>
+                <a href="{{ route('interns.index') }}">
+                    <div class="parent-icon"><i class='bx bx-user'></i></div>
+                    <div class="menu-title">Data Peserta</div>
+                </a>
+            </li>
+        @endif
 
         <li class="menu-label">SPK (SAW + ROC)</li>
         
-        <li>
-            <a href="{{ route('criterias.index') }}">
-                <div class="parent-icon"><i class='bx bx-slider-alt'></i></div>
-                <div class="menu-title">Kriteria & Bobot</div>
-            </a>
-        </li>
+        @if(Auth::user()->role == 'admin')
+            <li>
+                <a href="{{ route('criterias.index') }}">
+                    <div class="parent-icon"><i class='bx bx-slider-alt'></i></div>
+                    <div class="menu-title">Kriteria & Bobot</div>
+                </a>
+            </li>
+        @endif
 
-        <li>
-            <a href="{{ route('evaluations.index') }}">
-                <div class="parent-icon"><i class='bx bx-edit'></i></div>
-                <div class="menu-title">Penilaian Kinerja</div>
-            </a>
-        </li>
+        @if(Auth::user()->role == 'mentor')
+            <li>
+                <a href="{{ route('evaluations.index') }}">
+                    <div class="parent-icon"><i class='bx bx-edit'></i></div>
+                    <div class="menu-title">Penilaian Kinerja</div>
+                </a>
+            </li>
+        @endif
 
         <li>
             <a href="{{ route('rankings.index') }}">

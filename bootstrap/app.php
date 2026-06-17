@@ -11,7 +11,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        
+        // --- BAGIAN YANG DIUBAH/DITAMBAHKAN ---
+        // Kita mendaftarkan alias 'role' agar bisa digunakan di web.php
+        $middleware->alias([
+            'role' => \App\Http\Middleware\RoleMiddleware::class,
+        ]);
+        // --------------------------------------
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
