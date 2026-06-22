@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
 @section('content')
+<link href="{{ asset('assets/plugins/datatable/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" />
+
 <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
     <div class="breadcrumb-title pe-3">Hasil Akhir</div>
     <div class="ps-3">
@@ -26,7 +28,7 @@
         </div>
         
         <div class="table-responsive">
-            <table class="table table-striped table-bordered table-hover">
+            <table id="example" class="table table-striped table-bordered table-hover" style="width:100%">
                 <thead class="table-dark">
                     <tr>
                         <th width="5%" class="text-center align-middle">Rank</th>
@@ -108,3 +110,28 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('assets/plugins/datatable/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/plugins/datatable/js/dataTables.bootstrap5.min.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        // Mengubah tabel hasil perankingan menjadi DataTables fungsional
+        $('#example').DataTable({
+            "ordering": false, // WAJIB FALSE: Agar urutan peringkat murni hasil hitung SAW tidak diacak-acak oleh plugin
+            language: {
+                search: "Cari Hasil Ranking:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Data ranking tidak ditemukan",
+                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+                infoEmpty: "Tidak ada data tersedia",
+                infoFiltered: "(difilter dari _MAX_ total data)",
+                paginate: {
+                    next: "Selanjutnya",
+                    previous: "Sebelumnya"
+                }
+            }
+        });
+    });
+</script>
+@endpush

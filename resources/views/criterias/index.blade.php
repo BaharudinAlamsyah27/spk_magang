@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
 @section('content')
+<link href="{{ asset('assets/plugins/datatable/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" />
+
 <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
     <div class="breadcrumb-title pe-3">SPK SAW + ROC</div>
     <div class="ps-3">
@@ -32,14 +34,14 @@
         </div>
 
         <div class="table-responsive">
-            <table class="table table-striped table-bordered">
+            <table id="example" class="table table-striped table-bordered" style="width:100%">
                 <thead class="table-dark">
                     <tr>
-                        <th>Prioritas</th>
+                        <th style="width: 15%;">Prioritas</th>
                         <th>Nama Kriteria</th>
                         <th>Jenis (Attribute)</th>
                         <th>Bobot ROC (Hasil)</th>
-                        <th>Aksi</th>
+                        <th style="width: 15%;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,11 +58,13 @@
                         </td>
                         <td><strong>{{ number_format($c->bobot, 4) }}</strong></td>
                         <td>
-                            <a href="{{ route('criterias.edit', $c->id) }}" class="btn btn-sm btn-warning"><i class='bx bxs-edit'></i></a>
-                            <form action="{{ route('criterias.destroy', $c->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus kriteria ini? Bobot akan dihitung ulang!');">
-                                @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-danger"><i class='bx bxs-trash'></i></button>
-                            </form>
+                            <div class="d-flex order-actions">
+                                <a href="{{ route('criterias.edit', $c->id) }}" class="text-warning bg-light-warning border-0 me-1" title="Edit Kriteria"><i class='bx bxs-edit'></i></a>
+                                <form action="{{ route('criterias.destroy', $c->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus kriteria ini? Bobot akan dihitung ulang!');">
+                                    @csrf @method('DELETE')
+                                    <button class="text-danger bg-light-danger border-0" style="padding: 5px 10px; cursor: pointer;" title="Hapus Kriteria"><i class='bx bxs-trash'></i></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     @endforeach
@@ -70,3 +74,29 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('assets/plugins/datatable/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/plugins/datatable/js/dataTables.bootstrap5.min.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        // Mengubah tabel kriteria dengan ID 'example' menjadi DataTables fungsional
+        $('#example').DataTable({
+            // Mengurutkan default tampilan berdasarkan kolom pertama (Prioritas) secara Ascending (terkecil ke terbesar)
+            order: [[0, 'asc']], 
+            language: {
+                search: "Cari Kriteria:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Kriteria tidak ditemukan",
+                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+                infoEmpty: "Tidak ada kriteria tersedia",
+                infoFiltered: "(difilter dari _MAX_ total kriteria)",
+                paginate: {
+                    next: "Selanjutnya",
+                    previous: "Sebelumnya"
+                }
+            }
+        });
+    });
+</script>
+@endpush

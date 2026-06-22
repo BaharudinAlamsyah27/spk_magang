@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
 @section('content')
+<link href="{{ asset('assets/plugins/datatable/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" />
+
 <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
     <div class="breadcrumb-title pe-3">SPK SAW</div>
     <div class="ps-3">
@@ -22,30 +24,65 @@
 
 <div class="card">
     <div class="card-body">
-        <table class="table table-striped table-bordered">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama Peserta</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($interns as $index => $intern)
-                <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td>{{ $intern->nama_lengkap }} <br> <small class="text-muted">{{ $intern->asal_instansi }}</small></td>
-                    <td><span class="badge bg-success">{{ $intern->status }}</span></td>
-                    <td>
-                        <a href="{{ route('evaluations.edit', $intern->id) }}" class="btn btn-primary btn-sm">
-                            <i class='bx bx-edit'></i> Input Nilai
-                        </a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table id="example" class="table table-striped table-bordered" style="width:100%">
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">No</th>
+                        <th>Nama Peserta</th>
+                        <th>Status</th>
+                        <th style="width: 15%;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($interns as $index => $intern)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <strong>{{ $intern->nama_lengkap }}</strong><br>
+                            <small class="text-muted">{{ $intern->asal_instansi }}</small>
+                        </td>
+                        <td>
+                            @if($intern->status == 'Aktif')
+                                <span class="badge bg-success">Aktif</span>
+                            @else
+                                <span class="badge bg-secondary">{{ $intern->status }}</span>
+                            @endif
+                        </td>
+                        <td>
+                            <a href="{{ route('evaluations.edit', $intern->id) }}" class="btn btn-primary btn-sm d-flex align-items-center gap-1 justify-content-center">
+                                <i class='bx bx-edit'></i> Input Nilai
+                            </a>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('assets/plugins/datatable/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/plugins/datatable/js/dataTables.bootstrap5.min.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        // Mengubah tabel penilaian dengan ID 'example' menjadi DataTables fungsional
+        $('#example').DataTable({
+            language: {
+                search: "Cari Peserta Magang:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Data peserta tidak ditemukan",
+                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+                infoEmpty: "Tidak ada data peserta tersedia",
+                infoFiltered: "(difilter dari _MAX_ total data)",
+                paginate: {
+                    next: "Selanjutnya",
+                    previous: "Sebelumnya"
+                }
+            }
+        });
+    });
+</script>
+@endpush

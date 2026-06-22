@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
 @section('content')
+<link href="{{ asset('assets/plugins/datatable/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" />
+
 <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
     <div class="breadcrumb-title pe-3">Data Master</div>
     <div class="ps-3">
@@ -17,6 +19,7 @@
         </div>
     </div>
 </div>
+
 @if(session('success'))
     <div class="alert alert-success border-0 bg-success alert-dismissible fade show py-2">
         <div class="d-flex align-items-center">
@@ -29,6 +32,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 @endif
+
 <div class="card">
     <div class="card-body">
         <div class="table-responsive">
@@ -92,3 +96,27 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('assets/plugins/datatable/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/plugins/datatable/js/dataTables.bootstrap5.min.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        // Mengubah tabel dengan ID 'example' menjadi DataTables fungsional
+        $('#example').DataTable({
+            language: {
+                search: "Cari Data:",
+                lengthMenu: "Tampilkan _MENU_ data per halaman",
+                zeroRecords: "Data tidak ditemukan",
+                info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+                infoEmpty: "Tidak ada data tersedia",
+                infoFiltered: "(difilter dari _MAX_ total data)",
+                paginate: {
+                    next: "Selanjutnya",
+                    previous: "Sebelumnya"
+                }
+            }
+        });
+    });
+</script>
+@endpush

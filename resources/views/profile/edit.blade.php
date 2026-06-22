@@ -34,6 +34,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary">Simpan Password Baru</button>
+            <a href="/dashboard" class="btn btn-secondary">Batal</a>
         </form>
     </div>
 </div>
